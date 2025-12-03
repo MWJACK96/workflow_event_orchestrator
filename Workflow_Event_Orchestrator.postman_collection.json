@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "Workflow Event Orchestrator",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Sample calls for the workflow event orchestrator API."
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Dispute Event",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('workflow_category is present', function () {",
+              "  pm.response.to.have.jsonBody('workflow_category');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt-1\",\n  \"event_type\": \"transaction_dispute_opened\",\n  \"source_system\": \"card_processor\",\n  \"customer_id\": \"cust-123\",\n  \"metadata\": {\"amount\": 42.0}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/event",
+          "host": ["{{base_url}}"],
+          "path": ["event"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "KYC Failure Event",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('workflow_category is present', function () {",
+              "  pm.response.to.have.jsonBody('workflow_category');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt-2\",\n  \"event_type\": \"kyc_verification_failed\",\n  \"source_system\": \"kyc_vendor\",\n  \"customer_id\": \"cust-999\",\n  \"metadata\": {\"attempt\": 2}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/event",
+          "host": ["{{base_url}}"],
+          "path": ["event"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unknown Event",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('workflow_category is present', function () {",
+              "  pm.response.to.have.jsonBody('workflow_category');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt-unknown\",\n  \"event_type\": \"some_new_event\",\n  \"source_system\": \"mystery_system\",\n  \"customer_id\": \"cust-abc\",\n  \"metadata\": {\"note\": \"Check manually\"}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/event",
+          "host": ["{{base_url}}"],
+          "path": ["event"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    }
+  ]
+}
